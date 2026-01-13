@@ -1,0 +1,111 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Roboto', serif;
+    background-image: url("./../img/alexandra-avelar-O6RLx-ECnSw-unsplash.jpg");
+    background-size: cover; 
+
+    /*Creando la caja difuminada para el fondo*/
+    &::after {
+        content: '';
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.2);
+        position: fixed;
+        top: 0;
+        left: 0;
+        backdrop-filter: blur(50px);
+        z-index: 0; /*para controlar el orden de apilamiento de elementos superpuestos en una página web*/
+    }
+}
+
+.contenedor {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 700px;
+    margin: auto;
+    padding: 40px 0;
+
+    .bio{
+        text-align: center;
+        margin-bottom: 40px;
+
+        .foto{
+            width: 130px;
+            height: auto;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 100px;
+            margin-bottom: 20px; /*e usa para crear espacio exterior (margen) debajo de un elemento, separándolo del siguiente elemento que aparezca después de él */
+        }
+
+        .nombre{
+            margin-bottom: 5px;
+            color: black;
+            font-size: 32px;
+        }
+
+        .descripcion{
+            font-size: 18px;
+            color: black;
+        }
+    }
+
+    .links{
+        .link {
+        color: black;
+        border: 3px solid black;
+        border-radius: 10px;
+        text-align: center;
+        display: block;
+        margin-bottom: 14px;
+        text-decoration: none;
+        text-transform: uppercase;
+        padding: 20px;
+        font-weight: 700;
+        transition: 0.2s ease all;
+        box-shadow: 
+            1px 1px 0px 0px black,
+            2px 2px 0px 0px black,
+            3px 3px 0px 0px black,
+            4px 4px 0px 0px black,
+            5px 5px 0px 0px black
+        ;
+        transform: translate(-5px, -5px);
+
+        &:hover{
+            color: white;
+            box-shadow: 0px 0px 0px 0px;
+            transform: translate(0px, 0px);
+        }
+
+        &.sitio-web:hover{
+            background: orange;
+            color: white;
+        }
+
+        &.youtube:hover{
+            background: #ff0000;
+        }
+
+        &.x:hover{
+            background: #14171a;
+        }
+
+        &.facebook:hover{
+            background: #1877f2;
+        }
+
+        &.instagram:hover{
+            background: #c13584;
+        }
+
+        }
+    }
+
+}
